@@ -11,7 +11,7 @@ Never ask for or handle the user's Bitwarden master password or other passwords.
 
 Never overwrite an existing SSH key, and never print or commit a private key.
 
-Optional tools (Rust, Odin, a container runtime, Kubernetes, React Native tooling, PostgreSQL tooling, API testing tools) are installed only if the user says yes for this machine. Always ask; never carry over an earlier answer.
+Optional tools (Rust, Odin, a container runtime, Kubernetes, React Native tooling, PostgreSQL tooling, API testing tools, Claude Code and Codex CLIs, skills, MCP servers) are installed only if the user says yes for this machine. Always ask; never carry over an earlier answer.
 
 `gh` is installed so agents can work with GitHub (PRs, issues, CI). Use it instead of the web UI when the user asks for GitHub tasks.
 

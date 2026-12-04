@@ -28,7 +28,7 @@ Sway/i3-style. The mod key is `alt`, because `cmd` collides with too many macOS 
 
 | Keys | Action |
 |---|---|
-| `alt+enter` | Open a new Rex terminal |
+| `alt+enter` | Open a new Rex window (launches Rex if not running) |
 | `alt+shift+q` | Close the focused window |
 | `alt+shift+c` | Reload the AeroSpace config |
 | `alt+h/j/k/l` or `alt+arrows` | Focus left/down/up/right (wraps around the workspace) |

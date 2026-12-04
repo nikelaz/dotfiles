@@ -25,6 +25,7 @@ Rex is not in Homebrew. Never use a hardcoded version.
 3. Download it to a fresh temp directory, mount it with `hdiutil attach -nobrowse`, copy `Rex.app` to `/Applications`, then detach.
 4. If the appcast is unreachable or has changed shape, check Rex's website for the current download, or ask the user. Do not guess a URL.
 - Verify: `/Applications/Rex.app` exists. The app updates itself afterwards.
+- Ask the user to turn on **Remote Control** in Rex Settings → General. This can't be automated. AeroSpace's `alt-enter` binding needs it to open a new Rex window (`client.window.new` via the `rex` CLI); without it the binding does nothing.
 
 ## 5. Config symlinks
 Symlink (do not copy) so that edits in the repo take effect:
@@ -146,11 +147,45 @@ Tell the user what is already covered: Xcode (iOS builds) and CocoaPods are hand
 
 They may pick several or none. If unsure, suggest Bruno (GUI) and/or HTTPie (CLI), and let them decide. Verify GUI apps by checking `/Applications`, and HTTPie with `http --version`.
 
-## 16. Optional languages (ask first)
+## 16. AI coding agents (ask first)
+**Ask which agent CLIs the user wants on this machine:** Claude Code, Codex, both or neither. Skip the rest of this step if neither.
+
+1. **Install** (check each first with `command -v`):
+   - Claude Code: `brew install --cask claude-code`
+   - Codex: `brew install --cask codex`
+   - If a cask is missing or outdated, use the vendor's current install instructions instead of guessing.
+2. **Log in:** this is interactive and the user's job. Ask them to run `claude` (and `codex`) with the `!` prefix and sign in. Never handle their credentials or API keys.
+
+### Skills (ask first)
+**Ask whether they want their skills collection installed.** It lives at https://github.com/nikelaz/droid-bay, in the `skills/` directory (each skill is a folder containing a `SKILL.md`). Ignore the repo's other directories, including `setup-tui`; do not use its installer.
+1. Clone it: `git clone https://github.com/nikelaz/droid-bay ~/Developer/droid-bay`, or `git pull` if it already exists.
+2. List the skills in `skills/` and **ask which ones to install** (all, or a chosen subset), since the set changes over time.
+3. Install each chosen skill by symlinking its folder, so a `git pull` in the clone updates it: `ln -sfn ~/Developer/droid-bay/skills/<name> <dir>/<name>`, into each directory that matches the agents chosen above:
+   - Claude Code: `~/.claude/skills/`
+   - Codex and other agents: `~/.agents/skills/`
+   Create the directories if needed. If a real (non-link) folder with that name already exists, move it aside as `<name>.bak.<timestamp>` first.
+4. Verify: each chosen skill resolves under the target directories and contains `SKILL.md`. Tell the user to restart their agent so it picks up the skills.
+
+### MCP servers (ask first)
+**Ask whether they want MCP servers set up**, and offer exactly these three. Install only the ones they accept, and for the agents they chose (Claude Code, Codex or both). Do not suggest or add any others.
+
+| Server | npm package | Purpose |
+|---|---|---|
+| Context7 | `@upstash/context7-mcp` | Current, version-specific library docs |
+| Chrome DevTools | `chrome-devtools-mcp` | Drive and inspect a browser: console, network, screenshots |
+| Playwright | `@playwright/mcp` | Browser automation and testing |
+
+All three run through `npx` (Node comes from step 7). Check each package's README for the current run command and any options before adding it, because they change. A typical form is `npx -y <package>@latest`.
+- Claude Code: `claude mcp add --scope user <name> -- npx -y <package>@latest`, then `claude mcp list` to verify.
+- Codex: `codex mcp add <name> -- npx -y <package>@latest` (check `codex mcp --help` for the current syntax), then `codex mcp list`.
+- If a server asks for an API key or token (Context7 can use one for higher limits), ask the user; never put secrets in this repo. Use `~/.zshrc.local` or their password manager.
+- Playwright may need to download browsers on first use. Chrome DevTools MCP officially supports Chrome; other Chromium browsers such as Brave may work but are not guaranteed. To use Brave, either add `--executablePath=\"/Applications/Brave Browser.app/Contents/MacOS/Brave Browser\"` (the server launches Brave with its own fresh profile), or start Brave yourself with `--remote-debugging-port=9222 --user-data-dir=<a dedicated dir>` and add `--browser-url=http://127.0.0.1:9222`. Chrome requires a non-default user data directory for remote debugging, which also keeps the user's real profile and Bitwarden unexposed. Test it with a simple page load and tell the user honestly if it doesn't work.
+
+## 17. Optional languages (ask first)
 These are per-machine. **Before installing, ask the user whether they want each one on this machine** (Rust, Odin), and skip any they decline. Do not assume the answer from other machines.
 
 - **Rust:** install `rustup` from the official source (https://rustup.rs), choose the default stable toolchain, and make sure `~/.cargo/bin` is on PATH in the user's shell. Verify: `rustc --version`, `cargo --version`.
 - **Odin:** `brew install odin` (this pulls in LLVM, which is large, so mention that when asking). Verify: `odin version`.
 
-## 17. Finish
+## 18. Finish
 Ask the user to launch AeroSpace and Sol and grant their Accessibility permissions. This can't be automated. Then report what was installed, what was skipped, and anything that failed.

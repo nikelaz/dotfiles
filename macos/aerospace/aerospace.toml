@@ -16,7 +16,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 [mode.main.binding]
     # Start a terminal ($mod+Return)
-    alt-enter = 'exec-and-forget open -a /Applications/Rex.app'
+    alt-enter = '''exec-and-forget /bin/sh -c 'R="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"; C=$("$R" client ls --json | /usr/bin/env jq -r "[.clients[]|select(.info.kind==\"app\")][0].client_id // empty"); if [ -n "$C" ]; then "$R" -C "$C" do client.window.new; else open -a /Applications/Rex.app; fi' '''
 
     # Kill focused window ($mod+Shift+q)
     alt-shift-q = 'close'
