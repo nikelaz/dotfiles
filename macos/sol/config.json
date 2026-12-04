@@ -27,7 +27,7 @@
     "resize_bottom_right": "control+option+k",
     "move_next_screen": "control+option+command+right",
     "move_previous_screen": "control+option+command+left",
-    "scratchpad": "command+shift+space",
+    "scratchpad": "control+option+space",
     "emoji_picker": "command+control+space",
     "clipboard_manager": "command+option+v"
   },
