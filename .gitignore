@@ -1,0 +1,5 @@
+.DS_Store
+*.bak.*
+.env*
+*.local
+macos/sol/state.json

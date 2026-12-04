@@ -1,0 +1,117 @@
+# Sway-style keybindings for AeroSpace
+# Reference: https://github.com/swaywm/sway/blob/master/config.in
+# $mod = alt (cmd would collide with too many macOS shortcuts)
+
+config-version = 2
+
+# In sway, all workspaces are phantom
+persistent-workspaces = []
+
+# Sway doesn't have "normalizations"; disabled so 'split' works like sway's splith/splitv
+enable-normalization-flatten-containers = false
+enable-normalization-opposite-orientation-for-nested-containers = false
+
+# Mouse follows focus when focused monitor changes
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+[mode.main.binding]
+    # Start a terminal ($mod+Return)
+    alt-enter = 'exec-and-forget open -a /Applications/Rex.app'
+
+    # Kill focused window ($mod+Shift+q)
+    alt-shift-q = 'close'
+
+    # Reload the configuration file ($mod+Shift+c)
+    alt-shift-c = 'reload-config'
+
+    # Move your focus around ($mod+h/j/k/l and arrows)
+    alt-h = 'focus --boundaries-action wrap-around-the-workspace left'
+    alt-j = 'focus --boundaries-action wrap-around-the-workspace down'
+    alt-k = 'focus --boundaries-action wrap-around-the-workspace up'
+    alt-l = 'focus --boundaries-action wrap-around-the-workspace right'
+    alt-left  = 'focus --boundaries-action wrap-around-the-workspace left'
+    alt-down  = 'focus --boundaries-action wrap-around-the-workspace down'
+    alt-up    = 'focus --boundaries-action wrap-around-the-workspace up'
+    alt-right = 'focus --boundaries-action wrap-around-the-workspace right'
+
+    # Move the focused window ($mod+Shift+h/j/k/l and arrows)
+    alt-shift-h = 'move left'
+    alt-shift-j = 'move down'
+    alt-shift-k = 'move up'
+    alt-shift-l = 'move right'
+    alt-shift-left  = 'move left'
+    alt-shift-down  = 'move down'
+    alt-shift-up    = 'move up'
+    alt-shift-right = 'move right'
+
+    # Workspaces ($mod+[0-9])
+    alt-1 = 'workspace 1'
+    alt-2 = 'workspace 2'
+    alt-3 = 'workspace 3'
+    alt-4 = 'workspace 4'
+    alt-5 = 'workspace 5'
+    alt-6 = 'workspace 6'
+    alt-7 = 'workspace 7'
+    alt-8 = 'workspace 8'
+    alt-9 = 'workspace 9'
+    alt-0 = 'workspace 10'
+
+    # Move focused container to workspace ($mod+Shift+[0-9])
+    alt-shift-1 = 'move-node-to-workspace 1'
+    alt-shift-2 = 'move-node-to-workspace 2'
+    alt-shift-3 = 'move-node-to-workspace 3'
+    alt-shift-4 = 'move-node-to-workspace 4'
+    alt-shift-5 = 'move-node-to-workspace 5'
+    alt-shift-6 = 'move-node-to-workspace 6'
+    alt-shift-7 = 'move-node-to-workspace 7'
+    alt-shift-8 = 'move-node-to-workspace 8'
+    alt-shift-9 = 'move-node-to-workspace 9'
+    alt-shift-0 = 'move-node-to-workspace 10'
+
+    # Layout: splith / splitv ($mod+b / $mod+v)
+    alt-b = 'split horizontal'
+    alt-v = 'split vertical'
+
+    # Switch layout styles
+    alt-s = 'layout v_accordion'                # layout stacking
+    alt-w = 'layout h_accordion'                # layout tabbed
+    alt-e = 'layout tiles horizontal vertical'  # layout toggle split
+
+    # Fullscreen ($mod+f)
+    alt-f = 'fullscreen'
+
+    # Toggle floating ($mod+Shift+space)
+    alt-shift-space = 'layout floating tiling'
+
+    # Not supported by AeroSpace:
+    #   $mod+space       focus mode_toggle
+    #   $mod+a           focus parent
+    #   $mod+Shift+minus / $mod+minus  scratchpad
+    #   $mod+d           launcher (use Spotlight / Raycast)
+    #   $mod+Shift+e     exit
+
+    # Resizing containers ($mod+r)
+    alt-r = 'mode resize'
+
+[mode.resize.binding]
+    h = 'resize width -10'
+    j = 'resize height +10'
+    k = 'resize height -10'
+    l = 'resize width +10'
+    left  = 'resize width -10'
+    down  = 'resize height +10'
+    up    = 'resize height -10'
+    right = 'resize width +10'
+
+    # Return to default mode
+    enter = 'mode main'
+    esc = 'mode main'
+
+# Gaps (like sway's `gaps inner` / `gaps outer`)
+[gaps]
+    inner.horizontal = 10
+    inner.vertical   = 10
+    outer.left       = 5
+    outer.bottom     = 5
+    outer.top        = 5
+    outer.right      = 5
