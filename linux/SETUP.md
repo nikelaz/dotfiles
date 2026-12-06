@@ -5,13 +5,15 @@ Work through the steps in order. Check the current state and skip any step that 
 ## 1. System packages
 
 - Check `uname -s`, `/etc/os-release`, and `gnome-shell --version`.
-- On Debian, refresh APT and install missing packages with `sudo apt install build-essential curl git gh bash jq ripgrep fd-find fzf bat gnome-terminal dconf-cli python3-gi`. Let the user enter any sudo password directly in their terminal. If the packaged GitHub CLI lacks a needed option, install the current stable binary from [GitHub CLI releases](https://github.com/cli/cli/releases/latest) in `~/.local/bin`.
+- On Debian, refresh APT and install missing packages with `sudo apt install build-essential curl git gh bash jq ripgrep fd-find fzf bat fastfetch gnome-terminal dconf-cli python3-gi`. Let the user enter any sudo password directly in their terminal. If the packaged GitHub CLI lacks a needed option, install the current stable binary from [GitHub CLI releases](https://github.com/cli/cli/releases/latest) in `~/.local/bin`.
 - Debian provides `fdfind` and `batcat`. If `fd` and `bat` are missing, create `~/.local/bin` and symlink those names to `/usr/bin/fdfind` and `/usr/bin/batcat`, respectively.
+- Verify Fastfetch with `fastfetch --version`.
 
 ## 2. Editors and shell configuration
 
 - Install the latest stable Linux build of [Neovim](https://github.com/neovim/neovim/releases/latest) for the machine architecture. If installing a release archive under `~/.local/opt`, link its `bin/nvim` into `~/.local/bin`. Install [Zed](https://zed.dev/docs/linux) using its official stable Linux instructions.
 - If `~/.config/nvim` is missing, clone [the Neovim config](https://github.com/nikelaz/neovim-config) there. If a different config occupies the path, back it up first.
+- Install the native image editor with `sudo apt install gimp`. Verify with `gimp --version` and check for GIMP in the GNOME app launcher.
 - Create parent directories as needed. Keep existing correct symlinks.
 
 | Source | Target |
@@ -81,6 +83,42 @@ Work through the steps in order. Check the current state and skip any step that 
 
 Focus at a workspace edge follows Forge's directional search. Forge uses direct resize bindings and has no AeroSpace-style resize mode or reload shortcut.
 
+Automatic split direction is disabled. New layouts on landscape displays start side by side. To stack more windows in the right column, focus the right window and press **Alt+V** before opening the next one. **Alt+B** sets a left/right split explicitly, including on portrait displays.
+
+### Window focus appearance
+
+Install the [Focus extension](https://extensions.gnome.org/extension/3924/focus/) release compatible with the installed GNOME Shell. Enable it with `gnome-extensions enable focus@scaryrawr.github.io` and confirm it is active before changing the Forge border. Back up GNOME settings as above, then apply `dconf load /org/gnome/ < "$DOT/linux/gnome/window-opacity.dconf"`. Switch between two windows to verify that the active window is fully opaque and the inactive window uses 95% opacity.
+
+### GNOME desktop theme
+
+1. Install `sassc gnome-themes-extra gtk2-engines-murrine gnome-shell-extension-user-theme` with APT. Clone [Colloid GTK Theme](https://github.com/vinceliuice/Colloid-gtk-theme) under `~/src` and check its current installer options.
+2. Build Gruvbox Dark with rimless windows and menus, standard GNOME window buttons, and the floating Shell panel. Use a temporary home for the upstream installer so it writes its GTK 4 files there.
+
+   ```sh
+   stage=$(mktemp -d)
+   mkdir -p "$stage/home" "$stage/themes"
+   HOME="$stage/home" bash "$HOME/src/Colloid-gtk-theme/install.sh" \
+     --dest "$stage/themes" --color dark --tweaks gruvbox rimless normal float --libadwaita
+   ```
+
+3. Move the generated `Colloid-Dark-Gruvbox` directory into `~/.local/share/themes/` and move `$stage/home/.config/gtk-4.0` into that theme directory as `libadwaita`. Link the generated `libadwaita/gtk.css` and `libadwaita/assets` into `~/.config/gtk-4.0/`. Back up existing targets first.
+4. Back up GNOME settings with `dconf dump /org/gnome/ > "$HOME/.config/dconf/gnome.bak.$(date +%Y%m%d%H%M%S)"`. Then import `dconf load /org/gnome/ < "$DOT/linux/gnome/colloid-gruvbox.dconf"` and enable User Themes with `gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com`. If GNOME has yet to discover the newly installed extension, log out and back in before retrying the enable command. Verify the panel and Quick Settings use Colloid, and reopen Files or Settings to check the GTK 4 theme.
+
+### GNOME Terminal colors
+
+Apply the Gruvbox Dark Hard background and a lighter cream foreground to the default GNOME Terminal profile. The ANSI accent colors come from `gruvbox.nvim`. Neovim uses a transparent background, so the terminal background also sets the editor's canvas.
+
+```sh
+profile_id=$(gsettings get org.gnome.Terminal.ProfilesList default | tr -d "'")
+profile_path="/org/gnome/terminal/legacy/profiles:/:${profile_id:?No default GNOME Terminal profile}/"
+dconf dump "$profile_path" > "$HOME/.config/dconf/gnome-terminal.bak.$(date +%Y%m%d%H%M%S)"
+dconf load "$profile_path" < "$DOT/linux/gnome/terminal-gruvbox.dconf"
+```
+
+### Desktop wallpaper
+
+The current wallpaper is the 16:9 crop of Sarmat Batagov's Unsplash photo `bpWilHprnHg`. Keep the edited image in `~/Pictures/Wallpapers/sarmat-batagov-bpWilHprnHg-unsplash-16x9.jpg`. Select it under GNOME Settings → Appearance. The local crop is stored outside this repo.
+
 ## 6. Brave and Bitwarden
 
 - Install [Brave stable for Linux](https://brave.com/linux/) from its official repository. Verify with `brave-browser --version`. Ask before switching the default browser.
@@ -117,6 +155,16 @@ Focus at a workspace edge follows Forge's directional search. Forge uses direct 
 | Context7 | `@upstash/context7-mcp` |
 | Chrome DevTools | `chrome-devtools-mcp` |
 | Playwright | `@playwright/mcp` |
+
+### Choices on the current Debian 13 machine
+
+- Rust and Odin, rootless Podman with a kind cluster, kubectl, Helm, and k9s.
+- React Native for Android with Android Studio, Temurin JDK, the Android SDK and a Pixel 7 virtual device, Watchman, and Expo EAS.
+- PostgreSQL client tools, DBeaver Community, and HTTPie.
+- Claude Code and Codex with all 16 droid-bay skills selected during setup and all three MCP servers. The browser servers use isolated, headless Brave sessions.
+- Brave and GIMP. The Bitwarden extension was skipped.
+
+These choices describe this machine. Ask again before installing optional tools on another machine.
 
 ## 11. Finish
 

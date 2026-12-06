@@ -40,6 +40,7 @@ runner-position='Centered'
 
 [shell/extensions/forge]
 tiling-mode-enabled=true
+auto-split-enabled=false
 stacked-tiling-mode-enabled=true
 tabbed-tiling-mode-enabled=true
 window-gap-size=uint32 5

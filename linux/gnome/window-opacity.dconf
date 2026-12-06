@@ -1,0 +1,7 @@
+[shell/extensions/focus]
+focus-opacity=uint32 100
+special-focus-opacity=uint32 100
+inactive-opacity=uint32 95
+
+[shell/extensions/forge]
+focus-border-toggle=false
