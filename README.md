@@ -1,18 +1,18 @@
 # dotfiles
 
-Personal environment setup. macOS is supported now; Linux and Windows are not commited yet.
+Personal environment setup. Setup guides are available for macOS and Linux.
 
 ## Layout
 
 ```
-common/    cross-platform config (Rex, Zed, zsh)
+common/    cross-platform config (Rex, Zed, shell)
 macos/     SETUP.md (agent instructions), AeroSpace, Sol
-linux/     (planned)
+linux/     Debian 13 SETUP.md, GNOME with Forge and ArcMenu, Bash
 windows/   (planned)
 AGENTS.md  instructions for an AI agent setting up a machine
 ```
 
-Each OS directory has a `SETUP.md`: instructions for an agent (no scripts), so versions and URLs are looked up fresh each time. Configs from `common/` and the OS folder are symlinked into place.
+Each OS directory has a `SETUP.md`: instructions for an agent (no scripts), so versions and URLs are looked up fresh each time. File-based configs are symlinked into place. GNOME and Forge bindings are loaded into dconf.
 
 ## Usage 
 
@@ -69,3 +69,7 @@ tmux-style. Press the prefix `ctrl+b`, release, then press the next key. Source:
 | `option+space` | Open Sol (global shortcut, stored as `option` in the config) |
 | `cmd+option+v` | Clipboard manager |
 | `cmd+option+q` | Lock the screen |
+
+## Linux Keybindings
+
+See the [GNOME, Forge, and ArcMenu shortcut table](linux/SETUP.md#5-gnome-forge-and-arcmenu).

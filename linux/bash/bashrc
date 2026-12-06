@@ -1,0 +1,26 @@
+_dotfiles_prepend_path() {
+    case ":$PATH:" in
+        *":$1:"*) ;;
+        *) export PATH="$1:$PATH" ;;
+    esac
+}
+
+_dotfiles_prepend_path "$HOME/.cargo/bin"
+_dotfiles_prepend_path "$HOME/.local/bin"
+
+_dotfiles_bashrc=$(readlink -f -- "${BASH_SOURCE[0]}")
+source "${_dotfiles_bashrc%/linux/bash/bashrc}/common/shell/nvm.sh"
+unset _dotfiles_bashrc
+
+if [[ -f $HOME/.bashrc.local ]]; then
+    source "$HOME/.bashrc.local"
+fi
+
+if [[ -d ${ANDROID_HOME:-$HOME/Android/Sdk} ]]; then
+    export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+    _dotfiles_prepend_path "$ANDROID_HOME/cmdline-tools/latest/bin"
+    _dotfiles_prepend_path "$ANDROID_HOME/emulator"
+    _dotfiles_prepend_path "$ANDROID_HOME/platform-tools"
+fi
+
+unset -f _dotfiles_prepend_path

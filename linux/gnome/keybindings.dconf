@@ -1,0 +1,67 @@
+[desktop/wm/preferences]
+num-workspaces=10
+
+[mutter]
+dynamic-workspaces=false
+
+[desktop/wm/keybindings]
+activate-window-menu=['<Alt>F3']
+close=['<Alt>F4', '<Alt><Shift>q']
+toggle-fullscreen=['<Alt>f']
+switch-to-workspace-1=['<Super>Home', '<Alt>1']
+switch-to-workspace-2=['<Alt>2']
+switch-to-workspace-3=['<Alt>3']
+switch-to-workspace-4=['<Alt>4']
+switch-to-workspace-5=['<Alt>5']
+switch-to-workspace-6=['<Alt>6']
+switch-to-workspace-7=['<Alt>7']
+switch-to-workspace-8=['<Alt>8']
+switch-to-workspace-9=['<Alt>9']
+switch-to-workspace-10=['<Alt>0']
+move-to-workspace-1=['<Super><Shift>Home', '<Alt><Shift>1']
+move-to-workspace-2=['<Alt><Shift>2']
+move-to-workspace-3=['<Alt><Shift>3']
+move-to-workspace-4=['<Alt><Shift>4']
+move-to-workspace-5=['<Alt><Shift>5']
+move-to-workspace-6=['<Alt><Shift>6']
+move-to-workspace-7=['<Alt><Shift>7']
+move-to-workspace-8=['<Alt><Shift>8']
+move-to-workspace-9=['<Alt><Shift>9']
+move-to-workspace-10=['<Alt><Shift>0']
+
+[settings-daemon/plugins/media-keys/custom-keybindings/dotfiles-terminal]
+name='Open Terminal'
+command='gnome-terminal --window'
+binding='<Alt>Return'
+
+[shell/extensions/arcmenu]
+runner-hotkey=['<Alt>space']
+runner-position='Centered'
+
+[shell/extensions/forge]
+tiling-mode-enabled=true
+stacked-tiling-mode-enabled=true
+tabbed-tiling-mode-enabled=true
+window-gap-size=uint32 5
+window-gap-size-increment=uint32 1
+resize-amount=uint32 10
+
+[shell/extensions/forge/keybindings]
+window-focus-left=['<Alt>h', '<Alt>Left']
+window-focus-down=['<Alt>j', '<Alt>Down']
+window-focus-up=['<Alt>k', '<Alt>Up']
+window-focus-right=['<Alt>l', '<Alt>Right']
+window-move-left=['<Alt><Shift>h', '<Alt><Shift>Left']
+window-move-down=['<Alt><Shift>j', '<Alt><Shift>Down']
+window-move-up=['<Alt><Shift>k', '<Alt><Shift>Up']
+window-move-right=['<Alt><Shift>l', '<Alt><Shift>Right']
+con-split-horizontal=['<Alt>b']
+con-split-vertical=['<Alt>v']
+con-stacked-layout-toggle=['<Alt>s']
+con-tabbed-layout-toggle=['<Alt>w']
+con-split-layout-toggle=['<Alt>e']
+window-toggle-float=['<Alt><Shift>space']
+window-resize-right-decrease=['<Ctrl><Alt>h']
+window-resize-bottom-increase=['<Ctrl><Alt>j']
+window-resize-bottom-decrease=['<Ctrl><Alt>k']
+window-resize-right-increase=['<Ctrl><Alt>l']
